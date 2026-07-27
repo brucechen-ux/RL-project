@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowrl"
+version = "0.1.0"
+description = "Straggler-aware rollout runtime for code-agent RL"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+flowrl-sync-grpo = "flowrl.runtime.main_sync_grpo:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flowrl*"]
+
+[tool.setuptools.package-data]
+flowrl = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

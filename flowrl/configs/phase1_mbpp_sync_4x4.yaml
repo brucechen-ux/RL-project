@@ -1,0 +1,47 @@
+# FlowRL-owned launch intent, not a verified veRL/Hydra configuration.
+# TODO(remote): map every key to the exact veRL v0.8.0 API/config field at
+# commit 7aed6b230776f963fa09509c10d9c3a767d1102c before training.
+
+phase: 1
+workload:
+  model:
+    name: Qwen2.5-Coder-7B-Instruct
+    path: null  # Required local path; never auto-download.
+  dataset:
+    name: MBPP
+    path: null  # Required local path; format must be verified remotely.
+  interaction:
+    turns: 1
+    task: code_generation
+  reward:
+    type: unit_test
+    sandbox_required: true
+    sandbox_implemented: false
+
+algorithm:
+  name: GRPO
+  group_size: 8
+
+rollout:
+  backend: vllm
+  n: 8
+  gpus: 4
+  replicas: 4
+  gpus_per_replica: 1
+  gpu_ids: [4, 5, 6, 7]
+
+trainer:
+  backend: fsdp
+  gpus: 4
+  gpu_ids: [0, 1, 2, 3]
+
+training:
+  max_steps: 100
+  execution: synchronous
+
+# TODO(remote): confirm SeparateRayPPOTrainer construction, resource placement,
+# four one-GPU vLLM server creation, reward wiring, and update_weights wiring.
+# The implementation must preserve the synchronous fit()/fit_step() data flow.
+verl_binding:
+  trainer_class: verl.experimental.separation.ray_trainer.SeparateRayPPOTrainer
+  status: requires_remote_verification

@@ -1,0 +1,52 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local secrets and overrides
+.env
+.env.*
+
+# Hugging Face caches and downloaded datasets
+.cache/huggingface/
+hf_cache/
+huggingface/
+data/
+datasets/
+
+# Training products and transient state
+outputs/
+checkpoints/
+logs/
+tmp/
+temp/
+wandb/
+ray_results/
+ray_logs/
+ray/
+.ray/
+
+# Model weights and large serialized artifacts
+models/
+model_weights/
+*.safetensors
+*.bin
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.msgpack
+*.onnx
+
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
